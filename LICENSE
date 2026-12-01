@@ -19,12 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-This license applies to the source code in this repository (src/, scripts/,
-index.html, configuration files) only.
-
-It does not apply to the 3D model, textures and preview renders derived from
-NEON GENESIS EVANGELION, whose underlying rights belong to GAINAX / khara.
-See the "素材授权" section of README.md before reusing those assets.
