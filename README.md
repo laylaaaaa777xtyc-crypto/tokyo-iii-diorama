@@ -132,6 +132,12 @@ npm run build      # 产出 dist/
 
 技术上依赖 Three.js（含 OrbitControls、GTAOPass、UnrealBloomPass、FXAAShader）、glTF Transform 与 Vite，均为 MIT 协议，完整许可证见 [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt)。
 
+## 许可
+
+**代码部分**（`src/`、`scripts/`、`index.html` 及配置文件）以 [MIT 许可证](LICENSE) 发布，可自由使用、修改、分发和商用，保留版权声明即可。
+
+**素材部分**不受 MIT 覆盖：`public/models/`、`public/textures/`、`preview/` 与 `dist/` 中的模型、贴图和渲染图衍生自《新世纪福音战士》，底层权利归 GAINAX / khara 所有。复用这些素材请自行评估风险，本项目不授予任何相关权利。
+
 ## 版权声明
 
-本项目是非官方、非商业的同人作品。《新世纪福音战士》及其角色、地名、设定归 GAINAX / khara 所有，本项目与权利方无任何关联，也未获其授权或认可。仓库内代码仅用于个人学习与展示。
+本项目是非官方、非商业的同人作品。《新世纪福音战士》及其角色、地名、设定归 GAINAX / khara 所有，本项目与权利方无任何关联，也未获其授权或认可。
