@@ -1,0 +1,108 @@
+{
+  "date": "2026-11-28",
+  "version": "0.6.1",
+  "referenceVideo": "ScreenRecording_11-28-2026 14-52-02_1.MP4 (user supplied)",
+  "referenceBasis": [
+    {
+      "name": "TV 城市展开图（转载，原书页码待核）",
+      "url": "https://www.pinterest.com/pin/new-tokyo-3-above-ground--122160208628946456/"
+    },
+    {
+      "name": "TV 城市收纳图（转载，原书页码待核）",
+      "url": "https://www.pinterest.com/pin/122160208628946479/"
+    },
+    {
+      "name": "TV 官方设定资料集",
+      "url": "https://www.evastore.jp/shop/g/gZ0000809/"
+    },
+    {
+      "name": "美术馆展览目录（PDF 第 69 页）",
+      "url": "https://kinbi.pref.niigata.lg.jp/pdf/nenpo/an2022.pdf"
+    },
+    {
+      "name": "TV 湖畔设施公开预览",
+      "url": "https://www.1999.co.jp/eng/10335338"
+    }
+  ],
+  "toolsUsed": [
+    {
+      "name": "Three.js + OrbitControls + GTAOPass + UnrealBloomPass + FXAAShader",
+      "version": "0.187.0",
+      "url": "https://github.com/mrdoob/three.js",
+      "license": "MIT"
+    },
+    {
+      "name": "glTF Transform",
+      "version": "4.5.1",
+      "url": "https://github.com/donmccurdy/glTF-Transform",
+      "license": "MIT"
+    },
+    {
+      "name": "Vite",
+      "version": "8.4.0",
+      "url": "https://vite.dev/",
+      "license": "MIT"
+    }
+  ],
+  "optionalNotInstalled": [
+    {
+      "name": "BlenderGIS",
+      "url": "https://github.com/domlysz/BlenderGIS",
+      "purpose": "未来可用于导入真实地形；本版未使用 DEM。"
+    }
+  ],
+  "limitations": [
+    "艺术化沙盘，尚非逐栋 1:1 复原。",
+    "地形为程序生成，尚未使用真实 DEM。",
+    "GLB 保留楼群收放动画；盖板显隐在网页查看器中控制。",
+    "光照渐变与逐栋逐窗亮灯由网页查看器实现；GLB 保留静态窗灯材质。",
+    "GeoFront 纵向比例、岩层轮廓、装甲分层厚度和导轨为展示概括；五条装甲分层不代表原作总层数。",
+    "此前已核对初始天井留空、Y 轴镜像、收放回位、GLB 采样器与资源加载；浏览器连接超时，WebGL 画面尚未复核。",
+    "GLB 以缩放隐藏上方楼群；网页使用地表裁切，转换阶段的表现有所不同。"
+  ],
+  "lightingReferenceVideo": "录屏2026-11-28 22.54.05.mov (user supplied)",
+  "nightReferenceVideo": "录屏2026-11-28 22.57.33.mov (user supplied)",
+  "updated": "2026-11-29",
+  "structureReferenceBasis": [
+    {
+      "name": "TV DVD 随附手册（ADV Platinum，网络转录）",
+      "url": "https://www.evamonkey.com/platinum-booklets/glossary.php",
+      "use": "GeoFront 大空腔、天井收纳楼群、森林湖泊和 NERV 本部关系"
+    },
+    {
+      "name": "庵野秀明展作品目录，第69页",
+      "url": "https://kinbi.pref.niigata.lg.jp/pdf/nenpo/an2022.pdf#page=69",
+      "use": "1995年 TV 天井楼群、GeoFront 设定及鸟瞰图，2-16-64～66"
+    },
+    {
+      "name": "1997年官方剧场宣传页（扫描）",
+      "url": "https://eiga-chirashi.jp/081024_2/081024000099.pdf",
+      "use": "城市地下 GeoFront 与中央 NERV 本部的关系"
+    }
+  ],
+  "userPhotoReferences": [
+    {
+      "file": "IMG_9300.jpg",
+      "use": "Ceiling city appears as a vertical reflection after retraction; initially leave the cavity overhead empty."
+    },
+    {
+      "file": "IMG_9299.jpg",
+      "use": "Chamfered shafts, distinct crowns, roof equipment and varied skyline details."
+    }
+  ],
+  "displayAdaptation": "The vertical mirror is a user-requested presentation choice based on the supplied diorama, not a new claim about canonical engineering.",
+  "modelVersion": "0.6.0",
+  "uiPatch": "Added one-button collapse/restore for all left-side information, always-accessible 0–3x rotation speed control and persistent viewer preferences. Four landmark labels remain removed.",
+  "lightingRevision": {
+    "reference": "录屏2026-11-28 22.54.05.mov",
+    "whiteArchitecture": true,
+    "timingSeconds": {
+      "openingHold": 4,
+      "rise": 18,
+      "firstLightsAfterRiseStart": 17.5,
+      "fullLightsAfterRiseStart": 38
+    },
+    "implementation": "Unique building seeds and UV-cell schedules; window-only emission, brief ignition glints, bloom and delayed pavement spill.",
+    "verification": "Per-window schedule, materials, model/export and shared-kernel offline render; browser rendering not yet visually checked."
+  }
+}

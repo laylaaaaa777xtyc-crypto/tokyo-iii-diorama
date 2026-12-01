@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e6ecee" />
+  <meta name="description" content="TV 版第三新东京市全景交互模型。探索城市升降、箱根山地与地下 GeoFront。" />
+  <title>第三新东京市 · TOKYO-III</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23a34e3e' d='M32 3 59 32 32 61 5 32z'/%3E%3Cpath fill='%23fff' d='m19 43 3-23h5l12 16 2-16h4l-3 23h-4L26 27l-2 16z'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <main id="experience" aria-label="第三新东京市三维交互模型">
+    <div id="viewport" aria-label="可拖动旋转、滚轮缩放的三维城市"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="masthead">
+      <div id="scene-brand" class="brand"><span class="brand-symbol" aria-hidden="true">N</span><span>NERV<span class="brand-slash"> / </span>SCENE ARCHIVE</span></div>
+      <div class="header-actions">
+        <div class="theme-picker" role="group" aria-label="光照模式">
+          <button data-theme="auto" class="active" aria-pressed="true" title="升起时光照渐变，窗灯逐步点亮">联动</button>
+          <button data-theme="day" aria-pressed="false">日景</button>
+          <button data-theme="sunset" aria-pressed="false">夕照</button>
+          <button data-theme="night" aria-pressed="false">夜景</button>
+        </div>
+        <button id="sidebar-toggle" class="icon-button" title="收起左侧信息" aria-label="收起左侧信息" aria-controls="scene-brand scene-heading city-controls interaction-hint" aria-expanded="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path class="sidebar-chevron" d="m16 9-3 3 3 3"/></svg></button>
+        <button id="controls-toggle" class="icon-button mobile-controls" title="都市控制" aria-label="打开或关闭都市控制" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16M2 9h6m1 7h6m1-9h6"/></svg></button>
+        <button id="fullscreen" class="icon-button" title="全屏" aria-label="进入或退出全屏"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button>
+      </div>
+    </header>
+
+    <section id="scene-heading" class="scene-heading">
+      <p class="eyebrow">NEON GENESIS EVANGELION <span>1995 TV</span></p>
+      <h1>第三新东京市</h1>
+      <p class="roman-title">TOKYO–III</p>
+      <div class="title-rule"></div>
+      <p class="location">箱根 · 芦之湖北岸<br><span>城市地表与地下空间，全景模型研究。</span></p>
+    </section>
+
+    <aside id="city-controls" class="control-panel glass" aria-label="城市控制">
+      <div class="panel-topline"><span>都市控制</span><span class="panel-code">CITY SYSTEM</span></div>
+      <div class="status-line"><span class="status-dot" id="status-dot"></span><span id="city-status" aria-live="polite">城市展开</span><span id="progress-value">0%</span></div>
+      <p id="lighting-status" class="lighting-status">暮色过渡 · 窗灯渐亮</p>
+      <label class="slider-label" for="elevation"><span>楼群收纳进度</span><span>地表 / 地下</span></label>
+      <input id="elevation" type="range" min="0" max="100" value="0" step="0.1" aria-label="楼群收纳进度" />
+      <div class="lift-actions">
+        <button id="lift-toggle" class="primary-button"><svg viewBox="0 0 24 24"><path d="M5 4h14M5 20h14M8 10l4 4 4-4m-4-4v8"/></svg><span>收起城市</span></button>
+        <button id="pause" class="secondary-button" aria-label="暂停或继续升降" title="暂停 / 继续"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+      </div>
+      <button id="replay-lightshow" class="text-button">重播升起与渐亮</button>
+      <div class="panel-divider"></div>
+      <label class="switch-row" for="section-toggle"><span>地下岩层剖面</span><input id="section-toggle" type="checkbox" checked /><span class="switch-track" aria-hidden="true"></span></label>
+      <p id="section-description" class="section-description">剖面打开 · 天井与空腔可见</p>
+      <label class="switch-row" for="ramiel-toggle"><span>雷米尔地标</span><input id="ramiel-toggle" type="checkbox" checked /><span class="switch-track" aria-hidden="true"></span></label>
+      <button id="reset" class="text-button"><svg viewBox="0 0 20 20"><path d="M4 8a6 6 0 1 1 .5 6M4 3v5h5"/></svg>复位场景<span>R</span></button>
+    </aside>
+
+    <div class="quick-lift-control"><button id="quick-lift"><svg viewBox="0 0 24 24"><path d="M5 4h14M5 20h14M8 10l4 4 4-4m-4-4v8"/></svg><span>收起城市</span><small id="quick-progress">0%</small></button></div>
+
+    <nav class="camera-nav glass" aria-label="观察机位">
+      <button data-view="overview" class="active" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5v8l-9 5-9-5V8Zm-9 5 9 5 9-5m-9 5v8"/></svg><span>全景</span></button>
+      <button data-view="top" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg><span>俯视</span></button>
+      <button data-view="underground" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m3 6 9-3 9 3-9 3Zm0 6 9 3 9-3M3 18l9 3 9-3M7 9v8m10-8v8"/></svg><span>剖面</span></button>
+      <span class="nav-separator"></span>
+      <div class="orbit-controls">
+        <button id="orbit" aria-pressed="false"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="5"/><path d="M12 2v20m-3-4 3 4 3-4"/></svg><span>自动旋转</span></button>
+        <button id="speed-toggle" class="speed-toggle" title="调整旋转速度" aria-label="调整旋转速度" aria-controls="rotation-settings" aria-expanded="false"><span id="rotation-rate">1.0×</span><svg viewBox="0 0 20 20"><path d="m6 12 4-4 4 4"/></svg></button>
+        <div id="rotation-settings" class="rotation-settings glass" hidden>
+          <div class="rotation-speed-label"><label for="rotation-speed">旋转速度</label><output id="rotation-speed-value" for="rotation-speed">1.0×</output></div>
+          <input id="rotation-speed" type="range" min="0" max="3" step="0.05" value="1" aria-label="自动旋转速度" />
+          <div class="rotation-speed-hints"><span>暂停</span><span>慢</span><span>快</span></div>
+          <p id="rotation-period">约 43 秒一圈</p>
+        </div>
+      </div>
+    </nav>
+
+    <div class="compass" aria-hidden="true"><span>N</span><svg id="compass-needle" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><path class="north-needle" d="m24 9 5 15-5-3-5 3Z"/><path d="m24 39-5-15 5 3 5-3Z"/></svg></div>
+    <footer class="scene-footer"><span id="interaction-hint" class="interaction-hint"><svg viewBox="0 0 20 20"><path d="M6 9V5a2 2 0 0 1 4 0v4m0-1V4a2 2 0 0 1 4 0v6l2 1v5H6l-3-6 3-1Z"/></svg>拖动旋转<span>·</span>滚轮缩放<span>·</span>点击地点</span><div class="footer-links"><button id="about-toggle">模型说明</button><a href="/models/tokyo-iii.glb" download="TOKYO-III-TV.glb">下载 GLB<svg viewBox="0 0 20 20"><path d="M10 3v10m-4-4 4 4 4-4M4 14v3h12v-3"/></svg></a><span class="version">V0.6.1</span></div></footer>
+    <dialog id="about-dialog"><button id="about-close" class="icon-button" aria-label="关闭模型说明"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button><p class="eyebrow">ABOUT THIS MODEL</p><h2>TV 版全景沙盘</h2><p>以 1995 年 TV 版城市展开／收纳设定图，以及你提供的可动沙盘视频为依据制作。</p><p>本版按参考模型调整：城市展开时天井下留空，收纳后出现对应楼群的垂直镜像；地表补充切角塔楼、退台塔冠与屋顶设备。城市布局、地形及地下高度作了沙盘展示调整，尚非逐栋、实测尺寸的 1:1 复原。</p><dl><div><dt>建筑体量</dt><dd id="building-count"></dd></div><div><dt>升降街区</dt><dd id="block-count"></dd></div><div><dt>可编辑资产</dt><dd>GLB + 场景源代码</dd></div></dl><p class="dialog-note">快捷键：1 全景 / 2 俯视 / 3 剖面 / A 环绕 / 空格 暂停 / R 复位。</p><a class="source-link" href="https://www.evastore.jp/shop/g/gZ0000809/" target="_blank" rel="noopener noreferrer">TV 官方设定资料集</a></dialog>
+    <div id="loading" class="loading-screen"><span class="loading-symbol">N</span><p>第三新东京市</p><span id="loading-state">正在构建全城与地下空间</span><div class="loading-line"></div></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

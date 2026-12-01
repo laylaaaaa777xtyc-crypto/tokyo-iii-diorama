@@ -1,0 +1,122 @@
+{
+  "version": "0.6.1",
+  "updated": "2026-11-29",
+  "build": "passed",
+  "modelChecks": {
+    "passed": true,
+    "buildings": 557,
+    "movingBlocks": 18,
+    "triangles": 197118,
+    "animationChannels": 72,
+    "initialCeilingEmpty": true,
+    "exactVerticalMirror": true,
+    "cutawayOpenClose": true,
+    "layoutUnchangedFromV051": true
+  },
+  "lightingChecks": {
+    "passed": true,
+    "whiteArchitecture": true,
+    "uniqueFacadeSeeds": 558,
+    "individualWindowTiming": true,
+    "allBuildingsEventuallyLit": true,
+    "distribution": [
+      {
+        "progress": 0,
+        "windowsLit": 0,
+        "totalWindows": 35648,
+        "buildingsLit": 0
+      },
+      {
+        "progress": 0.05,
+        "windowsLit": 19,
+        "totalWindows": 35648,
+        "buildingsLit": 10
+      },
+      {
+        "progress": 0.1,
+        "windowsLit": 212,
+        "totalWindows": 35648,
+        "buildingsLit": 70
+      },
+      {
+        "progress": 0.18,
+        "windowsLit": 962,
+        "totalWindows": 35648,
+        "buildingsLit": 164
+      },
+      {
+        "progress": 0.4,
+        "windowsLit": 6131,
+        "totalWindows": 35648,
+        "buildingsLit": 412
+      },
+      {
+        "progress": 0.65,
+        "windowsLit": 18317,
+        "totalWindows": 35648,
+        "buildingsLit": 557
+      },
+      {
+        "progress": 1,
+        "windowsLit": 35648,
+        "totalWindows": 35648,
+        "buildingsLit": 557
+      }
+    ],
+    "timingSeconds": {
+      "riseSeconds": 18,
+      "firstLights": 17.5,
+      "sparseEnd": 24,
+      "fullyLit": 38,
+      "openingHold": 4
+    },
+    "browserVisualReview": "Unavailable: browser connection timed out. Distribution tests do not establish visual identity with the reference."
+  },
+  "textures": {
+    "whiteWalls": true,
+    "allWindowsAvailableAtFull": true,
+    "wallsDoNotEmit": true
+  },
+  "offlineRendering": {
+    "completed": true,
+    "renderer": "Apple M4 OpenGL 4.1, own offscreen framebuffer; no application UI read",
+    "usesActualModel": true,
+    "usesSharedWindowShader": true,
+    "shaderCompiled": true,
+    "glErrors": 0,
+    "stages": [
+      "white",
+      "sparse",
+      "spreading",
+      "full"
+    ],
+    "limitations": "Environment shading and bloom are approximate. These images are not browser screenshots and do not prove pixel-accurate matching of the supplied recording."
+  },
+  "localPreview": {
+    "origin": "http://127.0.0.1:5174",
+    "index": 200,
+    "compiledAssets": 200,
+    "textures": 200,
+    "servedGLBMatchesSource": true
+  },
+  "browserVisualReview": {
+    "completed": false,
+    "reason": "In-app browser connection timed out. Three.js final rendering and controls have not been visually reviewed this revision."
+  },
+  "limitations": [
+    "The dynamic window sequence is a viewer shader and is not exported as window animations in GLB.",
+    "Art-directed diorama proportions; not a surveyed 1:1 model."
+  ],
+  "modelVersion": "0.6.0",
+  "uiRevision": {
+    "scope": [
+      "Collapse and restore all left information",
+      "0–3x automatic rotation speed",
+      "Persist sidebar and speed preferences",
+      "Preserve controls when sidebar is hidden"
+    ],
+    "build": "passed",
+    "browserVisualReview": "Connection timed out; not visually verified in browser.",
+    "geometryAndWindowLighting": "Unchanged from V0.6.0, so prior geometry and lighting checks still apply."
+  }
+}

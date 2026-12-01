@@ -1,0 +1,21 @@
+{
+  "name": "tokyo-iii-diorama",
+  "version": "0.6.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5174 --strictPort",
+    "build": "vite build",
+    "model": "node scripts/export-model.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "start": "node scripts/serve.mjs --open",
+    "check": "node scripts/check-model.mjs && node scripts/check-lightshow.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "vite": "8.4.0"
+  }
+}

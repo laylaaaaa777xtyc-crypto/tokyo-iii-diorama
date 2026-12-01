@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "whiteArchitecture": true,
+  "uniqueFacadeSeeds": 558,
+  "individualWindowTiming": true,
+  "allBuildingsEventuallyLit": true,
+  "distribution": [
+    {
+      "progress": 0,
+      "windowsLit": 0,
+      "totalWindows": 35648,
+      "buildingsLit": 0
+    },
+    {
+      "progress": 0.05,
+      "windowsLit": 19,
+      "totalWindows": 35648,
+      "buildingsLit": 10
+    },
+    {
+      "progress": 0.1,
+      "windowsLit": 212,
+      "totalWindows": 35648,
+      "buildingsLit": 70
+    },
+    {
+      "progress": 0.18,
+      "windowsLit": 962,
+      "totalWindows": 35648,
+      "buildingsLit": 164
+    },
+    {
+      "progress": 0.4,
+      "windowsLit": 6131,
+      "totalWindows": 35648,
+      "buildingsLit": 412
+    },
+    {
+      "progress": 0.65,
+      "windowsLit": 18317,
+      "totalWindows": 35648,
+      "buildingsLit": 557
+    },
+    {
+      "progress": 1,
+      "windowsLit": 35648,
+      "totalWindows": 35648,
+      "buildingsLit": 557
+    }
+  ],
+  "timingSeconds": {
+    "riseSeconds": 18,
+    "firstLights": 17.5,
+    "sparseEnd": 24,
+    "fullyLit": 38,
+    "openingHold": 4
+  },
+  "browserVisualReview": "Unavailable: browser connection timed out. Distribution tests do not establish visual identity with the reference."
+}
